@@ -1,1 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificates | Safana</title>
+  <link rel="stylesheet" href="style.css"> <!-- use your existing CSS file name -->
+  <style>
+    .cert-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .cert-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .cert-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+    .cert-card p { margin: 0.6rem 0 0; color: #333; font-weight: 500; }
+    .back-link { display: inline-block; margin-bottom: 1rem; color: #333; }
+  </style>
+</head>
+<body>
+  <main class="cert-page">
+    <a class="back-link" href="index.html#certs">← Back to portfolio</a>
+    <h1>My Certificates</h1>
 
+    <div class="cert-grid">
+      <figure class="cert-card">
+        <a href="images/certificates/csa.jpg" target="_blank">
+          <img src="images/certificates/csa.jpg" alt="ServiceNow Certified System Administrator">
+        </a>
+        <p>ServiceNow Certified System Administrator</p>
+      </figure>
+
+      <figure class="cert-card">
+        <a href="images/certificates/ui-builder.jpg" target="_blank">
+          <img src="images/certificates/ui-builder.jpg" alt="UI Builder micro-certification">
+        </a>
+        <p>UI Builder</p>
+      </figure>
+
+      <!-- Copy a figure block for each certificate -->
+    </div>
+  </main>
+</body>
+</html>
