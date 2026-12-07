@@ -1,85 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Certificates | Safana</title>
-  <link rel="stylesheet" href="style.css"> <!-- use your existing CSS file name -->
-  <style>
-    .cert-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-    .cert-card {
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 0.75rem;
-      text-align: center;
-    }
-    .cert-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 4px;
-      cursor: zoom-in;
-    }
-    .cert-card p { margin: 0.6rem 0 0; color: #333; font-weight: 500; }
-    .back-link { display: inline-block; margin-bottom: 1rem; color: #333; }
-  </style>
-</head>
-<body>
-  <main class="cert-page">
-    <a class="back-link" href="index.html#certs">← Back to portfolio</a>
-    <h1>My Certificates</h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Certificates | Safana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f8fa;
+        --soft: #eef1f4;
+        --line: #dce1e6;
+        --ink: #202832;
+        --text: #4b5563;
+        --mute: #6b7580;
+        --accent: #788797;
+        --max: 1160px;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.7;
+        font-size: 18px;
+      }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+      h1, h2, h3 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      em { color: var(--accent); font-style: italic; }
+      .eyebrow {
+        font-size: 0.85rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--mute);
+        font-weight: 600;
+      }
 
-    <div class="cert-grid">
-      <figure class="cert-card">
-        <a href="images/CSA.jpeg" target="_blank">
-          <img src="images/CSA.jpeg" alt="ServiceNow Certified System Administrator">
-        </a>
-        <p>ServiceNow Certified System Administrator</p>
-      </figure>
-  <figure class="cert-card">
-        <a href="images/RiseUp.jpeg" target="_blank">
-          <img src="images/RiseUp.jpeg" alt="RiseUp">
-        </a>
-        <p>ServiceNow RiseUp Certificate</p>
-      </figure>
-      <figure class="cert-card">
-        <a href="images/ElementsofAI.jpeg" target="_blank">
-          <img src="images/ElementsofAI.jpeg" alt="Elements of AI">
-        </a>
-        <p>Elements of AI (University of Helsinki)</p>
-      </figure>
-  <figure class="cert-card">
-        <a href="images/BA.jpeg" target="_blank">
-          <img src="images/BA.jpeg" alt="BA">
-        </a>
-        <p>Business Analysis & Process Management</p>
-      </figure>
-      <figure class="cert-card">
-        <a href="images/Microsoft.jpeg" target="_blank">
-          <img src="images/Microsoft.jpeg" alt="Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3">
-        </a>
-        <p>Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3</p>
-      </figure>
-   <figure class="cert-card">
-        <a href="images/Bravo.jpeg" target="_blank">
-          <img src="images/Bravo.jpeg" alt="Bravo">
-        </a>
-        <p>Bravo Award - Infosys </p>
-      </figure>
-        <figure class="cert-card">
-        <a href="images/Champ.jpeg" target="_blank">
-          <img src="images/Champ.jpeg" alt="Champ">
-        </a>
-        <p>Champ Award - Infosys</p>
-      </figure>
-      
-    </div>
-  </main>
-</body>
+      /* dark header (same as index) */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--ink);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      nav { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        padding: 0;
+        font-size: 0.85rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 600;
+      }
+      nav ul a { text-decoration: none; color: #ffffff; }
+      nav ul a:hover { color: #c3cdd8; text-decoration: underline; }
+      header :focus-visible { outline-color: #c3cdd8; }
+
+      /* page */
+      .page { padding: 56px 0 64px; }
+      .page h1 {
+        font-size: clamp(2.4rem, 5vw, 3.6rem);
+        margin: 8px 0 10px;
+        line-height: 1.1;
+      }
+      .sub { color: var(--mute); max-width: 58ch; font-size: 1.1rem; }
+      .back {
+        display: inline-block;
+        margin-top: 18px;
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .back:hover { color: var(--accent); }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+        margin-top: 36px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid var(--line);
+        padding: 14px;
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow: 0 12px 28px rgba(25, 35, 45, 0.1);
+      }
+      .card img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: 1px solid var(--soft);
+        cursor: zoom-in;
+      }
+      .card figcaption {
+        margin-top: 12px;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.35rem;
+        line-height: 1.25;
+        color: var(--ink);
+        text-align: center;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 26px 0;
+        font-size: 0.95rem;
+        color: var(--mute);
+      }
+      footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+      @media (max-width: 760px) {
+        body { font-size: 17px; }
+        nav ul { gap: 14px; font-size: 0.72rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav aria-label="Main">
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#journey">Journey</a></li>
+            <li><a href="index.html#work">Work</a></li>
+            <li><a href="index.html#certs">Certifications</a></li>
+            <li><a href="index.html#skills">Skills</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page" id="top">
+      <div class="wrap">
+        <span class="eyebrow">Credentials</span>
+        <h1>My <em>certificates</em></h1>
+        <p class="sub">Click any certificate to view it full size.</p>
+        <a class="back" href="index.html#certs">← Back to portfolio</a>
+
+        <div class="grid">
+          <figure class="card">
+            <a href="images/CSA.jpeg" target="_blank">
+              <img src="images/CSA.jpeg" alt="ServiceNow Certified System Administrator" />
+            </a>
+            <figcaption>ServiceNow Certified System Administrator</figcaption>
+          </figure>
+
+          <figure class="card">
+            <a href="images/RiseUp.jpeg" target="_blank">
+              <img src="images/RiseUp.jpeg" alt="ServiceNow RiseUp certificate" />
+            </a>
+            <figcaption>ServiceNow RiseUp Certificate</figcaption>
+          </figure>
+
+          <figure class="card">
+            <a href="images/ElementsofAI.jpeg" target="_blank">
+              <img src="images/ElementsofAI.jpeg" alt="Elements of AI" />
+            </a>
+            <figcaption>Elements of AI (University of Helsinki)</figcaption>
+          </figure>
+
+          <figure class="card">
+            <a href="images/BA.jpeg" target="_blank">
+              <img src="images/BA.jpeg" alt="Business Analysis and Process Management" />
+            </a>
+            <figcaption>Business Analysis &amp; Process Management</figcaption>
+          </figure>
+
+          <figure class="card">
+            <a href="images/Microsoft.jpeg" target="_blank">
+              <img src="images/Microsoft.jpeg" alt="Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3" />
+            </a>
+            <figcaption>Microsoft Specialist: Programming in HTML5 with JavaScript and CSS3</figcaption>
+          </figure>
+
+          <figure class="card">
+            <a href="images/Bravo.jpeg" target="_blank">
+              <img src="images/Bravo.jpeg" alt="Bravo Award, Infosys" />
+            </a>
+            <figcaption>Bravo Award &ndash; Infosys</figcaption>
+          </figure>
+
+          <figure class="card">
+            <a href="images/Champ.jpeg" target="_blank">
+              <img src="images/Champ.jpeg" alt="Champ Award, Infosys" />
+            </a>
+            <figcaption>Champ Award &ndash; Infosys</figcaption>
+          </figure>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>&copy; <span id="yr"></span> Safana</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("yr").textContent = new Date().getFullYear();
+    </script>
+  </body>
 </html>
