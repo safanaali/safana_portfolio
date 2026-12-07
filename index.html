@@ -510,14 +510,17 @@
 .cert-gallery-link a {
   display: inline-block;
   padding: 0.6rem 1.2rem;
-  border: 1px solid #999;
-  border-radius: 6px;
-  color: #333;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
   text-decoration: none;
-  transition: background 0.2s;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s;
 }
-.cert-gallery-link a:hover { background: #eee; }
-      
+.cert-gallery-link a:hover { border-color: var(--accent); color: var(--accent); }
     </style>
   </head>
   <body>
