@@ -1004,7 +1004,7 @@ Billing/Dues and a Committee Dashboard, using an incremental build-and-validate 
           $("title").textContent = s.title;
           $("body").textContent = s.body;
           $("fact").textContent = s.fact;
-          $("link").hidden = !s.link;
+          
           $("count").textContent = i + 1 + " / " + n;
           Array.prototype.forEach.call(dots.children, function (b, j) {
             b.setAttribute("aria-current", j === i);
