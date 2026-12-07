@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Workspace Reservation Management | Safana</title>
+    <title>Society360 | Safana</title>
     <meta
       name="description"
-      content="A ServiceNow application being developed through sprint-based coursework as part of my Certified Application Developer preparation."
+      content="A ServiceNow society management portal developed as a team capstone. I led the project and contributed to building a more organised digital experience for residents and society administrators."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,8 +81,16 @@
         text-decoration: none;
         font-weight: 600;
       }
-      .hero {
-        padding: 76px 0 48px;
+
+      /* Two-column intro: RiseUp capstone (left) + Project overview (right) */
+      .intro {
+        padding: 56px 0 36px;
+      }
+      .intro-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: start;
       }
       .eyebrow {
         font-size: 0.72rem;
@@ -106,8 +114,11 @@
         font-size: 1.05rem;
       }
       section {
-        padding: 54px 0;
+        padding: 32px 0;
         border-top: 1px solid var(--line);
+      }
+      section.intro {
+        border-top: 0;
       }
       h2 {
         font-size: clamp(2rem, 4vw, 3rem);
@@ -115,7 +126,7 @@
       }
       .media-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 18px;
       }
       .media-slot {
@@ -141,27 +152,19 @@
       .video-wrap {
         max-width: 850px;
       }
-      video {
-        width: 100%;
-        background: #202832;
-        border-radius: 8px;
-      }
-      .placeholder {
-        padding: 26px;
-        background: var(--soft);
-        border: 1px dashed #b8c2cc;
-        border-radius: 6px;
-        font-size: 0.9rem;
-      }
       footer {
         border-top: 1px solid var(--line);
         padding: 28px 0;
         color: var(--mute);
         font-size: 0.85rem;
       }
-      @media (max-width: 650px) {
-        .hero {
-          padding: 52px 0 36px;
+      @media (max-width: 860px) {
+        .intro {
+          padding: 40px 0 24px;
+        }
+        .intro-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
         }
       }
 
@@ -171,6 +174,19 @@
       }
       li {
         margin: 7px 0;
+      }
+      .media-slot a {
+        display: block;
+      }
+      .media-slot img.thumb {
+        aspect-ratio: 4 / 3;
+        object-fit: contain; /* shows the complete image, nothing cropped */
+        background: var(--soft);
+        cursor: zoom-in;
+        transition: opacity 150ms ease;
+      }
+      .media-slot img.thumb:hover {
+        opacity: 0.85;
       }
     </style>
   </head>
@@ -183,88 +199,186 @@
       </div>
     </header>
     <main>
-      <div class="wrap hero">
-        <span class="eyebrow">Application development · In progress</span>
-        <h1>Workspace Reservation Management</h1>
-        <p class="lead">
-          A ServiceNow application being developed through sprint-based
+      <section class="intro">
+        <div class="wrap intro-grid">
+          <div class="intro-left">
+            <span class="eyebrow">Application development · In progress</span>
+            <h1>Workspace Reservation Management</h1>
+            <p class="lead">
+             A ServiceNow application being developed through sprint-based
           coursework.
-        </p>
-      </div>
-      <section>
-        <div class="wrap">
-          <span class="eyebrow">Project overview</span>
-          <h2>What it <em>does</em></h2>
-          <p class="lead">
-            The application is designed to make it easier for employees to find
+            </p>
+          </div>
+          <div class="intro-right">
+            <span class="eyebrow">Project overview</span>
+            <h2>What it <em>does</em></h2>
+            <p class="lead">
+             The application is designed to make it easier for employees to find
             and reserve workspace resources through a structured ServiceNow
             experience.
-          </p>
-          <ul>
-            <li>Application development using the ServiceNow platform</li>
+            </p>
+            <ul>
+              <li>Application development using the ServiceNow platform</li>
             <li>Reservation-focused workflows and user experience</li>
             <li>Built iteratively through sprint-based coursework</li>
             <li>
               Project details and screenshots are added below.
             </li>
-          </ul>
+            </ul>
+          </div>
+        </div>
+      </section>
+   /*   <section>
+        <div class="wrap">
+          <span class="eyebrow">Walkthrough</span>
+          <h2>Project <em>video</em></h2>
+          <div class="video-wrap">
+            <div
+              style="
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                border-radius: 8px;
+                overflow: hidden;
+                background: #202832;
+              "
+            >
+              <iframe
+                src="https://www.youtube.com/embed/Eda-xdXacdQ"
+                title="Society360 project walkthrough"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                style="
+                  position: absolute;
+                  inset: 0;
+                  width: 100%;
+                  height: 100%;
+                  border: 0;
+                "
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="wrap">
+          <h2>Feedback and <em>QA</em></h2>
+          <div class="video-wrap">
+            <div
+              style="
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                border-radius: 8px;
+                overflow: hidden;
+                background: #202832;
+              "
+            >
+              <iframe
+                src="https://www.youtube.com/embed/sGkL2ds9N1I"
+                title="Society360 project Feedback, Q&amp;A"
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                style="
+                  position: absolute;
+                  inset: 0;
+                  width: 100%;
+                  height: 100%;
+                  border: 0;
+                "
+              ></iframe>
+            </div>
+          </div>
         </div>
       </section>
       <section>
         <div class="wrap">
           <span class="eyebrow">Project gallery</span>
           <h2>Screenshots &amp; <em>images</em></h2>
-          <p class="lead">
-            Add your project screenshots to
-            <code>assets/workspace-reservation/</code>, then replace the sample
-            image paths below with your file names.
-          </p>
+
           <div class="media-grid" style="margin-top: 22px">
             <figure class="media-slot">
-              <img
-                src="../assets/workspace-reservation/screenshot-1.jpg"
-                alt="Workspace Reservation Management screenshot 1"
-              />
-              <figcaption>Screen 1 — replace with your screenshot</figcaption>
+              <a
+                href="../assets/society360/1.jpeg"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open screenshot 1 full size"
+              >
+                <img
+                  class="thumb"
+                  src="../assets/society360/1.jpeg"
+                  alt="Society360 screenshot 1"
+                  loading="lazy"
+                />
+              </a>
             </figure>
             <figure class="media-slot">
-              <img
-                src="../assets/workspace-reservation/screenshot-2.jpg"
-                alt="Workspace Reservation Management screenshot 2"
-              />
-              <figcaption>Screen 2 — replace with your screenshot</figcaption>
+              <a
+                href="../assets/society360/2.jpeg"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open screenshot 2 full size"
+              >
+                <img
+                  class="thumb"
+                  src="../assets/society360/2.jpeg"
+                  alt="Society360 screenshot 2"
+                  loading="lazy"
+                />
+              </a>
             </figure>
             <figure class="media-slot">
-              <img
-                src="../assets/workspace-reservation/screenshot-3.jpg"
-                alt="Workspace Reservation Management screenshot 3"
-              />
-              <figcaption>Screen 3 — replace with your screenshot</figcaption>
+              <a
+                href="../assets/society360/3.jpeg"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open screenshot 3 full size"
+              >
+                <img
+                  class="thumb"
+                  src="../assets/society360/3.jpeg"
+                  alt="Society360 screenshot 3"
+                  loading="lazy"
+                />
+              </a>
+            </figure>
+            <figure class="media-slot">
+              <a
+                href="../assets/society360/4.jpeg"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open screenshot 4 full size"
+              >
+                <img
+                  class="thumb"
+                  src="../assets/society360/4.jpeg"
+                  alt="Society360 screenshot 4"
+                  loading="lazy"
+                />
+              </a>
+            </figure>
+            <figure class="media-slot">
+              <a
+                href="../assets/society360/5.jpeg"
+                target="_blank"
+                rel="noopener"
+                aria-label="Open screenshot 5 full size"
+              >
+                <img
+                  class="thumb"
+                  src="../assets/society360/5.jpeg"
+                  alt="Society360 screenshot 5"
+                  loading="lazy"
+                />
+              </a>
             </figure>
           </div>
         </div>
-      </section>
-      <section>
-        <div class="wrap">
-          <span class="eyebrow">Walkthrough</span>
-          <h2>Project <em>video</em></h2>
-          <div class="video-wrap">
-            <div class="placeholder">
-              To add a video, put an MP4 file in
-              <code>assets/workspace-reservation/</code> and replace
-              <code>project-demo.mp4</code> in the video source below. You can
-              also use a YouTube embed if your demo is hosted there.
-            </div>
-            <video controls preload="metadata" style="margin-top: 16px">
-              <source
-                src="../assets/workspace-reservation/project-demo.mp4"
-                type="video/mp4"
-              />
-              Your browser does not support HTML video.
-            </video>
-          </div>
-        </div>
-      </section>
+      </section> */
     </main>
     <footer>
       <div class="wrap">
