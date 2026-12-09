@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Update Set Creator AI Agent · Safana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --card: #fff;
+        --ink: #1e293b;
+        --mute: #64748b;
+        --line: #dfe3e8;
+        --slate: #334155;
+        --soft: #e8ebef;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+        font-size: 17px;
+      }
+      a {
+        color: var(--slate);
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      nav {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+      }
+      nav .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      nav a {
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--slate);
+      }
+      header {
+        padding: 72px 0 48px;
+      }
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-weight: 600;
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+      }
+      .lede {
+        max-width: 640px;
+        color: var(--mute);
+        font-size: 1.2rem;
+        margin-top: 20px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+      .meta span {
+        background: var(--card);
+        border: 1px solid var(--line);
+        padding: 6px 14px;
+        border-radius: 99px;
+        font-size: 0.9rem;
+        color: var(--slate);
+      }
+      h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.2rem;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      section {
+        padding: 44px 0;
+        border-top: 1px solid var(--line);
+      }
+      p {
+        max-width: 680px;
+        margin-bottom: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-top: 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 22px;
+      }
+      .card h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+      .card p {
+        font-size: 0.95rem;
+        color: var(--mute);
+        margin: 0;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 34px;
+      }
+      .step h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+      }
+      .step figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        display: block;
+        cursor: zoom-in;
+      }
+      figcaption {
+        font-size: 0.88rem;
+        color: var(--mute);
+        margin-top: 8px;
+      }
+      pre {
+        background: #1e293b;
+        color: #e2e8f0;
+        padding: 20px;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        margin: 16px 0;
+      }
+      .fix {
+        background: var(--card);
+        border-left: 4px solid var(--slate);
+        padding: 16px 20px;
+        border-radius: 0 12px 12px 0;
+        margin: 14px 0;
+        max-width: 760px;
+      }
+      .fix b {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .fix span {
+        color: var(--mute);
+        font-size: 0.95rem;
+      }
+      ul.l {
+        padding-left: 20px;
+        max-width: 720px;
+      }
+      ul.l li {
+        margin-bottom: 8px;
+      }
+      footer {
+        padding: 40px 0 60px;
+        color: var(--mute);
+        font-size: 0.9rem;
+        border-top: 1px solid var(--line);
+      }
+      #lb {
+        position: fixed;
+        inset: 0;
+        background: rgba(30, 41, 59, 0.92);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 9;
+        cursor: zoom-out;
+      }
+      #lb img {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 8px;
+      }
+      code {
+        background: var(--soft);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap">
+        <a href="index.html"><strong>Safana</strong></a
+        ><a href="index.html#work">&larr; Back to projects</a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="wrap">
+        <h1>Update Set Creator AI Agent</h1>
+        <p class="lede">
+          An AI agent in ServiceNow that reads a story, works out who is asking,
+          and creates a correctly named, well-described update set, so
+          developers can skip the manual setup at the start of every story.
+        </p>
+        <div class="meta">
+          <span>ServiceNow</span><span>Now Assist AI Agents</span
+          ><span>AI Agent Studio</span><span>Workflow Studio</span
+          ><span>Flow Actions &amp; Subflows</span
+          ><span>Agile Development 2.0</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <h2>The problem</h2>
+        <p>
+          At the start of every story, a ServiceNow developer creates an update
+          set, names it by convention, and writes a description of what it will
+          contain. It is small, repetitive, and easy to get wrong. I built an
+          agent that does it from a single prompt:
+          <code>Create an update set for STRY0010001</code>.
+        </p>
+        <p>
+          The naming convention is
+          <code>Story Number_User Initials_Version Number</code>, for example
+          <code>STRY0010001_SA_1</code>.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Reads the story</h3>
+            <p>
+              Pulls the short description, description and acceptance criteria
+              from <code>rm_story</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Knows the user</h3>
+            <p>
+              Gets the initials of the person running it, from their real
+              session.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Creates the record</h3>
+            <p>
+              Writes a named update set with a natural-language summary of the
+              requirements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Architecture</h2>
+        <p>
+          The agent orchestrates three tools. Each one is a Flow Designer
+          building block that the agent can call on its own.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <h3>Get Details of Story</h3>
+            <p>
+              Flow Action. A script step queries <code>rm_story</code> by number
+              and returns one formatted text block. HTML is stripped from the
+              acceptance criteria.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Get User Initials</h3>
+            <p>
+              Subflow running as the user who initiates the session, wrapping a
+              Flow Action that builds initials from <code>gs.getUser()</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Create Update Set from Story</h3>
+            <p>
+              Subflow with a Create Record step on <code>sys_update_set</code>.
+              Takes a name and a description, and outputs the final name.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>How I built it</h2>
+
+        <div class="step">
+          <h3>1. Flow Actions and the user-initials subflow</h3>
+          <p>
+            The story lookup and the initials script are Flow Actions. Because
+            <code>gs.getUser()</code> needs the requesting user's session, the
+            initials script is called from a subflow set to run as the user who
+            initiates the session.
+          </p>
+          <figure>
+            <img
+              src="images/collage-1-flow-actions.jpg"
+              alt="Get Details of Story, Get User Initials Script and Get User Initials subflow in Workflow Studio"
+              loading="lazy"
+            />
+            <figcaption>
+              Get Details of Story, Get User Initials Script, and the Get User
+              Initials subflow.
+            </figcaption>
+          </figure>
+          <pre>
+(function execute(inputs, outputs) {
+  var ctGR = new GlideRecord("rm_story");
+  ctGR.addQuery('number', inputs.number);
+  ctGR.query();
+  if (ctGR.next()) {
+    var text = "Story Number: " + ctGR.getValue('number') + "\n\n";
+    text += "Short Description: " + ctGR.getValue('short_description') + "\n\n";
+    text += "Description: " + ctGR.getValue('description') + "\n\n";
+    text += "Acceptance Criteria: " +
+      ctGR.getDisplayValue('acceptance_criteria').replace(/&lt;[^&gt;]*&gt;/g, '');
+    outputs.content = text;
+  } else {
+    outputs.content = "Unable to fetch requested story record.";
+  }
+})(inputs, outputs);</pre
+          >
+        </div>
+
+        <div class="step">
+          <h3>2. The update set subflow and the use case</h3>
+          <p>
+            The subflow creates the record on <code>sys_update_set</code> from
+            two String inputs. Its description tells the agent how to name the
+            set and how to write the summary, without quoting field names. A use
+            case in AI Agent Studio then connects the agent to this work.
+          </p>
+          <figure>
+            <img
+              src="images/collage-2-subflow-usecase.jpg"
+              alt="Create Update Set from Story subflow and the Update Set Creator use case"
+              loading="lazy"
+            />
+            <figcaption>
+              Create Record step on sys_update_set, and the Update Set Creator
+              use case with its connected agent.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="step">
+          <h3>3. The AI agent</h3>
+          <p>
+            The Update Set Creator Agent has a clear role, step-by-step
+            instructions, and three autonomous tools. Only the Get User Initials
+            subflow is added, since the script action is an internal helper.
+          </p>
+          <figure>
+            <img
+              src="images/collage-3-agent-setup.jpg"
+              alt="Agent description, role and instructions, and tools list"
+              loading="lazy"
+            />
+            <figcaption>
+              Agent description, role and instructions, and its tool list.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="step">
+          <h3>4. Availability and testing</h3>
+          <p>
+            The agent is set to Active and displayed in the Now Assist panel. I
+            tested it in the AI Agent Studio playground against the Update Set
+            Creator use case with a real story number.
+          </p>
+          <figure>
+            <img
+              src="images/collage-4-availability-testing.jpg"
+              alt="Availability toggles, test scenario and test output"
+              loading="lazy"
+            />
+            <figcaption>
+              Availability settings, test scenario, and the playground output
+              with decision logs.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="step">
+          <h3>5. Running it from the Now Assist panel</h3>
+          <p>
+            Triggered from anywhere in the instance, the agent runs under the
+            real session. The panel suggests the Update Set Creator use case and
+            then runs it.
+          </p>
+          <figure>
+            <img
+              src="images/collage-5-now-assist-panel.jpg"
+              alt="Now Assist panel running the agent"
+              loading="lazy"
+            />
+            <figcaption>
+              The Now Assist panel picking up the task and running the use case.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="step">
+          <h3>6. The result</h3>
+          <p>
+            The panel returns the initials and the final update set name. In
+            <code>sys_update_set</code> the new records appear as
+            <code>STRY0010001_SA_1</code>, scoped to Global.
+          </p>
+          <figure>
+            <img
+              src="images/collage-6-results.jpg"
+              alt="Update set list showing STRY0010001_SA_1 and the agent output"
+              loading="lazy"
+            />
+            <figcaption>
+              Agent output and the new update sets in the Update Sets list.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Problems I hit and how I fixed them</h2>
+        <div class="fix">
+          <b>Flow Designer blocked sys_update_set</b
+          ><span
+            >Added the table to the
+            <code>sn_flow_designer.allowed_system_tables</code> property. This
+            works in Global scope, so the update sets are global.</span
+          >
+        </div>
+        <div class="fix">
+          <b>The story query silently returned nothing</b
+          ><span
+            >A Script step has its own input variables, separate from the Flow
+            Action's inputs. Mapping <code>number</code> to the action input
+            data pill fixed it.</span
+          >
+        </div>
+        <div class="fix">
+          <b>Subflows have no inline script step</b
+          ><span
+            >Moved the script into its own Flow Action and called it from the
+            subflow.</span
+          >
+        </div>
+        <div class="fix">
+          <b>Subflow outputs had no value field</b
+          ><span
+            >Assigned them with an Assign Subflow Outputs step at the end of the
+            flow.</span
+          >
+        </div>
+        <div class="fix">
+          <b>"Unsupported data type" on the tool input</b
+          ><span
+            >AI Agent Studio rejected Multiple Line Small Text Area, so both
+            inputs became plain String.</span
+          >
+        </div>
+        <div class="fix">
+          <b>Initials failed when tested alone</b
+          ><span
+            >The Flow Action runs as the System user, where
+            <code>gs.getUser()</code> is null. Called from the subflow with
+            run-as set, it works.</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>What I took away</h2>
+        <ul class="l">
+          <li>
+            Inputs and outputs exist at both step level and action level, and
+            both ends need explicit data-pill mapping.
+          </li>
+          <li>
+            Session-dependent logic belongs in a subflow that runs as the
+            initiating user.
+          </li>
+          <li>
+            Tool descriptions are part of the prompt. Specific wording about
+            naming and summary style shaped the agent's output.
+          </li>
+          <li>
+            When a tool returns nothing, put debug values into the output
+            string. It is quicker than hunting through logs.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        Built on a ServiceNow personal developer instance. Prerequisites: Now
+        Assist AI Agents and Agile Development 2.0 plugins. &middot;
+        <a href="index.html">Back to portfolio</a>
+      </div>
+    </footer>
+
+    <div id="lb"><img alt="" /></div>
+    <script>
+      var lb = document.getElementById("lb"),
+        li = lb.querySelector("img");
+      document.querySelectorAll("figure img").forEach(function (i) {
+        i.addEventListener("click", function () {
+          li.src = i.src;
+          lb.style.display = "flex";
+        });
+      });
+      lb.addEventListener("click", function () {
+        lb.style.display = "none";
+      });
+    </script>
+  </body>
+</html>
